@@ -131,19 +131,21 @@ assign FlushE = LDRstall    | BranchTakenE;
 ## Project Structure
 
 ```
-32-Bit-5-Stage-Pipelined-Processor/
-├── src/
+32-Bit-Pipelined-Processor/
+├── SystemVerilog_pipeline_32/SystemVerilog_pipeline_32/
 │   ├── top.sv               # Top-level module
+│   ├── arm.sv               # Processor core
 │   ├── datapath.sv          # Full pipelined datapath
 │   ├── control_unit.sv      # Instruction decoder & control signals
 │   ├── hazard_unit.sv       # Forwarding, stall, and flush logic
 │   ├── alu.sv               # 32-bit ALU
 │   ├── regfile.sv           # Register file (write on falling edge)
+│   ├── imem.sv, imem.txt    # Instruction memory and test program
+│   ├── dmem.sv              # Data memory
 │   ├── flopr.sv             # Pipeline register (with reset)
-│   └── flopenrc.sv          # Pipeline register (with enable + clear)
-├── tb/
+│   ├── flopenrc.sv          # Pipeline register (with enable + clear)
 │   └── tb_top.sv            # Testbench
-├── Report/
+├── Pipelined_Processor_Report/
 │   └── Pipelined_Processor_Report.pdf
 └── README.md
 ```
@@ -160,8 +162,10 @@ assign FlushE = LDRstall    | BranchTakenE;
 ### Running the Simulation
 
 ```bash
-vlog src/*.sv tb/tb_top.sv
-vsim tb_top
+cd SystemVerilog_pipeline_32/SystemVerilog_pipeline_32
+vlib work
+vlog -sv *.sv
+vsim -c tb_top -do "run 700ns; quit -f"
 ```
 
 ---
